@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ck6i6sxijnd8r"]
+
+[ext_resource type="Script" uid="uid://dmwfi4q7nmbvt" path="res://Escenas/Test/RunAE.gd" id="1_lu7yl"]
+[ext_resource type="Script" uid="uid://fjw03cry1ehv" path="res://Algoritmos/EstrategiasEvol/ES.gd" id="2_g0g5x"]
+[ext_resource type="Script" uid="uid://b6dulqqpxm7of" path="res://Escenas/Test/TestClases.gd" id="3_g0g5x"]
+
+[sub_resource type="Resource" id="Resource_3uexk"]
+script = ExtResource("2_g0g5x")
+lambda = 50
+inicializar = 1
+maximizar = false
+dimenciones = 2
+function = 4
+tam = 50
+gen = 50
+metadata/_custom_type_script = "uid://fjw03cry1ehv"
+
+[node name="Test" type="Node2D" unique_id=882542680]
+script = ExtResource("1_lu7yl")
+sim = SubResource("Resource_3uexk")
+
+[node name="Node" type="Node" parent="." unique_id=375048643]
+script = ExtResource("3_g0g5x")
