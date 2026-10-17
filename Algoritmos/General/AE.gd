@@ -18,8 +18,8 @@ class_name AE
 ===============================================================
 """
 @export_group("Parámetros de simulación.")
-@export var tam: int 			# Tamaño de la población.
-@export var gen: int 			# Numero de generaciones.
+@export var tam: int = 10		# Tamaño de la población.
+@export var gen: int = 50		# Numero de generaciones.
 var pob: Array 			# Población.
 
 """
@@ -29,8 +29,9 @@ var pob: Array 			# Población.
 """
 # Inicialización general.
 func _init(tam = 50, gen = 100):
-	self.tam = tam
-	self.gen = gen
+	#self.tam = tam
+	#self.gen = gen
+	return;
 
 # Iniciar la población.
 func initPob():

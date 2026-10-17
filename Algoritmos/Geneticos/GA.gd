@@ -46,7 +46,7 @@ var f:Callable			# Función BM a llamar
 ===============================================================
 """
 func _init(tam = 50, gen = 100):
-	super(tam, gen)
+	#super(tam, gen)
 	return;
 
 "---------------------Escenciales-------------------"
@@ -143,6 +143,7 @@ func mutarPob():
 	return;
 "---------------------Sobrecargas-------------------"
 func initPob():
+	setBench()
 	if inicializar == inits.normal:
 		normalInit();
 	else:

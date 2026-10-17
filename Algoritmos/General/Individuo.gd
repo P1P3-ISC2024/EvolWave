@@ -17,7 +17,7 @@ class_name Individuo
 							Variables.
 ===============================================================
 """
-var genotipo:VectorN	# Codificación del problema.
+var genotipo			# Codificación del problema.
 var fenotipo			# Expresión para su exploración.
 static var f:Callable	# Función para obtener el fenotipo.
 
