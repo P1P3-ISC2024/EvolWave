@@ -78,17 +78,17 @@ func sum(...B) -> VectorN:
 
 # Realiza una multiplicación escalar (Ax*Bx,Ay*By) ó c*A.
 func escal(...B)->VectorN:
-	# Suma de argumentos...
+	# Escala de argumentos...
 	for b_i in B:
-		# Suma entre dos vectores...
-		if b_i is VectorN:				# Si sumo vectores.
-			for d in range(min(self.n,b_i.n)):			# Las simenciones pueden variar.
-				self.x[d] *= b_i.x[d]		# Sumo las componentes.
+		# Escala entre dos vectores...
+		if b_i is VectorN:				# Si escalo vectores.
+			for d in range(min(self.n,b_i.n)):			# Las dimenciones pueden variar.
+				self.x[d] *= b_i.x[d]		# Multiplico las componentes.
 				pass
 			pass
-		# Suma entre un vector y un escalar
+		# Escala entre un vector y un escalar
 		else:
-			for d in range(self.n):		# Le suma a cada componente.
+			for d in range(self.n):		# Le multiplico a cada componente.
 				self.x[d] *= b_i
 			pass
 		pass
@@ -104,6 +104,8 @@ func dot(b:VectorN):
 		pass
 	return sn;
 
+"---------------------Utilidad-------------------"
+
 # Crea un vector unitario aleatorio y lo escala entre un rango.
 static func random(n:int = 1,scale:float=1.0,tipo:Variant.Type = TYPE_FLOAT):
 	var v:VectorN = VectorN.new(n,tipo);
@@ -112,3 +114,20 @@ static func random(n:int = 1,scale:float=1.0,tipo:Variant.Type = TYPE_FLOAT):
 	v = v.normal()
 	v.escal(randf()*scale)
 	return v;
+
+# Aplica limites a las componentes...
+func clamp(limite:Array[Vector2]):
+	if limite.size() < n:
+		printerr("Limites no establecidos para todos los componentes")
+	for i in range(n):
+		self.x[i] = clamp(x[i],limite[i].x,limite[i].y)
+	return;
+
+# Aplica un limite a la magnitud.
+func maxMagnitud(escala:float):
+	if self.magnitud() > escala:
+		# Normalizo primero...
+		self.escal(1/self.magnitud())
+		# Aplico la escala máxima...
+		self.escal( escala )
+	return self;

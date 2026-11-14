@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ACO" format=3 uid="uid://cya1y108vy6bv"]
+
+[ext_resource type="Script" uid="uid://b5riir8ujhakv" path="res://Algoritmos/AntsColonyOptimization/ACO.gd" id="1_3fpn0"]
+
+[resource]
+script = ExtResource("1_3fpn0")
+metadata/_custom_type_script = "uid://b5riir8ujhakv"

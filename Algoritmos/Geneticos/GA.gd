@@ -29,6 +29,7 @@ enum inits {normal,extra}
 @export var dimenciones:int = 1			# Numero de dimenciones con las que se trabaja.
 @export_group("Parámetros del Benchmark.")
 @export var function:BM.fx = BM.fx.cuadratica
+@export var limites:Array[Vector2] = []	# Limites de exploración.
 """
 ===============================================================
 							Variables.
@@ -143,6 +144,10 @@ func mutarPob():
 	return;
 "---------------------Sobrecargas-------------------"
 func initPob():
+	if limites.size() < dimenciones:
+		for d in range(dimenciones):
+			limites.append( Vector2(-1000000,1000000) )
+	GI.limites = self.limites
 	setBench()
 	if inicializar == inits.normal:
 		normalInit();

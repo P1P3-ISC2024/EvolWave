@@ -6,7 +6,7 @@ class_name GI
 							Variables.
 ===============================================================
 """
-#var prob: float
+static var limites:Array[Vector2]
 
 """
 ===============================================================
@@ -15,6 +15,7 @@ class_name GI
 """
 func _init(genom) -> void:
 	if genom is VectorN:
+		genom.clamp(limites)
 		super(genom)
 		return;
 	super(VectorN.new(1).sum(genom))
