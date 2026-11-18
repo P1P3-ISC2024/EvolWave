@@ -9,7 +9,7 @@ script = ExtResource("2_g0g5x")
 DE_LSMBEO = true
 maximizar = false
 dimenciones = 3
-function = 2
+function = 1
 metadata/_custom_type_script = "uid://cwcuqof8kxw6j"
 
 [node name="Test" type="Node2D" unique_id=882542680]

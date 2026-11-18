@@ -1,3 +1,9 @@
+/*
+Programador: Felipe de Jesús Martínez Alfaro.
+
+Shader para mostrar una cuadrículca con la escala deseada.
+Lineal o Logaritmica.
+*/
 shader_type canvas_item;
 uniform bool log10 = false;
 uniform vec4 fondo:source_color = vec4(1);
@@ -13,7 +19,7 @@ float escala(float val){
 }
 
 void fragment() {
-	vec4 color_malla = 1. - fondo;
+	vec4 color_malla = 1. - vec4(fondo.rgb,0);
 	float div;
 	COLOR = fondo;
 	if(actual > 0.){
@@ -21,32 +27,32 @@ void fragment() {
 		// Para x...
 		if(escala(actual) <= 10. ){
 			div = 1./ escala(actual);
-			if( mod(UV.x,div/5.) <= grosor/4. ){
+			if( mod(UV.x+grosor/4.,div/5.) <= grosor/4. ){
 				COLOR.rgb = vec3(0);
 			}
-			if( mod(UV.x,div) <= grosor/2. ){
+			if( mod(UV.x+grosor/2.,div) <= grosor/2. ){
 				COLOR = color_malla;
 			}
 		}
 		else{
 			div = 10./escala(actual);
-			if( mod(UV.x,div) <= grosor/2. ){
+			if( mod(UV.x+grosor/2.,div) <= grosor/2. ){
 				COLOR = color_malla;
 			}
 		}
 		// Para y...
 		if(escala(y_max) <= 10. ){
 			div = 1./ escala(y_max);
-			if( mod(UV.y,div/5.) <= grosor/4. ){
+			if( mod(UV.y+grosor/4.,div/5.) <= grosor/4. ){
 				COLOR.rgb = vec3(0);
 			}
-			if( mod(UV.y,div) <= grosor/2. ){
+			if( mod(UV.y+grosor/2.,div) <= grosor/2. ){
 				COLOR = color_malla;
 			}
 		}
 		else{
 			div = 10./escala(y_max);
-			if( mod(UV.y,div) <= grosor/2. ){
+			if( mod(UV.y+grosor/2.,div) <= grosor/2. ){
 				COLOR = color_malla;
 			}
 		}

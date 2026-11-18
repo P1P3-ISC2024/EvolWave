@@ -1,7 +1,12 @@
 [gd_scene format=3 uid="uid://d06gdui4g3dgv"]
 
 [ext_resource type="Shader" uid="uid://qvxoeli8wbth" path="res://Escenas/Graficas/PlotLinea.gdshader" id="1_1bbce"]
+[ext_resource type="Script" uid="uid://dcbbc20hrfb1v" path="res://Escenas/Graficas/AdminPlots.gd" id="1_3pbwj"]
 [ext_resource type="Texture2D" uid="uid://dlm8tq6vksfj0" path="res://icon.svg" id="2_e8mjn"]
+[ext_resource type="Script" uid="uid://bid5di3uveii1" path="res://Escenas/Graficas/ploty.gd" id="3_e8mjn"]
+[ext_resource type="Script" uid="uid://cwcuqof8kxw6j" path="res://Algoritmos/Mariposas/MBO.gd" id="4_ljd2w"]
+[ext_resource type="Script" uid="uid://diqi5lgwst0kt" path="res://Algoritmos/EvolucionDiferencial/ED.gd" id="6_nvtr2"]
+[ext_resource type="Script" uid="uid://fh6dhe0hqmv4" path="res://Algoritmos/Geneticos/GA.gd" id="7_erimm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2w7oc"]
 shader = ExtResource("1_1bbce")
@@ -11,9 +16,97 @@ shader_parameter/grosor = 0.0130000006175
 shader_parameter/actual = 50.0
 shader_parameter/y_max = 1000.0
 
-[node name="PlotLinea" type="Node2D" unique_id=555182270]
+[sub_resource type="Resource" id="Resource_ljd2w"]
+script = ExtResource("4_ljd2w")
+inicializar = 1
+maximizar = false
+dimenciones = 2
+function = 1
+tam = 50
+metadata/_custom_type_script = "uid://cwcuqof8kxw6j"
+
+[sub_resource type="Resource" id="Resource_3pbwj"]
+script = ExtResource("4_ljd2w")
+DE_LSMBEO = true
+inicializar = 1
+maximizar = false
+dimenciones = 2
+function = 1
+tam = 50
+metadata/_custom_type_script = "uid://cwcuqof8kxw6j"
+
+[sub_resource type="Resource" id="Resource_thp60"]
+script = ExtResource("6_nvtr2")
+inicializar = 1
+maximizar = false
+dimenciones = 2
+function = 1
+tam = 50
+metadata/_custom_type_script = "uid://diqi5lgwst0kt"
+
+[sub_resource type="Resource" id="Resource_nvtr2"]
+script = ExtResource("7_erimm")
+inicializar = 1
+maximizar = false
+dimenciones = 2
+function = 1
+tam = 50
+metadata/_custom_type_script = "uid://fh6dhe0hqmv4"
+
+[node name="PlotLinea" type="Node2D" unique_id=555182270 node_paths=PackedStringArray("hoja", "lineas")]
+scale = Vector2(5, 5)
+script = ExtResource("1_3pbwj")
+hoja = NodePath("Icon")
+lineas = [NodePath("DE-LSMBO"), NodePath("MBO"), NodePath("DE"), NodePath("SGA")]
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1029321150]
 material = SubResource("ShaderMaterial_2w7oc")
-position = Vector2(65, 63)
+position = Vector2(64, 64)
 texture = ExtResource("2_e8mjn")
+
+[node name="MBO" type="Line2D" parent="." unique_id=1035935413]
+width = 0.5
+default_color = Color(1, 0, 0, 1)
+script = ExtResource("3_e8mjn")
+pruebas = 50
+by_frame = true
+check = 5
+stop_end = false
+sim = SubResource("Resource_ljd2w")
+
+[node name="DE-LSMBO" type="Line2D" parent="." unique_id=2146181955]
+width = 0.5
+default_color = Color(1, 0.34901962, 0, 1)
+script = ExtResource("3_e8mjn")
+pruebas = 50
+by_frame = true
+check = 5
+stop_end = false
+sim = SubResource("Resource_3pbwj")
+
+[node name="DE" type="Line2D" parent="." unique_id=1280303978]
+width = 0.5
+default_color = Color(0, 0.62553537, 0.9781422, 1)
+script = ExtResource("3_e8mjn")
+pruebas = 50
+by_frame = true
+check = 5
+stop_end = false
+sim = SubResource("Resource_thp60")
+
+[node name="SGA" type="Line2D" parent="." unique_id=1593347340]
+width = 0.5
+default_color = Color(0.93871474, 0.00042971133, 0.88060534, 1)
+script = ExtResource("3_e8mjn")
+pruebas = 50
+by_frame = true
+check = 5
+stop_end = false
+sim = SubResource("Resource_nvtr2")
+
+[node name="E1" type="Node2D" parent="." unique_id=1653453282]
+unique_name_in_owner = true
+
+[node name="E2" type="Node2D" parent="." unique_id=1522437088]
+unique_name_in_owner = true
+position = Vector2(128, 127)
