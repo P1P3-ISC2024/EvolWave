@@ -40,11 +40,11 @@ static func Ack(v:VectorN):
 	var sum = 0
 	for i in range(v.n):
 		sum+= v.x[i]**2
-	fx = 20 * exp( -0.2*sqrt((1/v.n)*sum) )
+	fx = -20 * exp( -0.2*sqrt((1.0/v.n)*sum) )
 	sum = 0
 	for i in range(v.n):
-		sum+= cos(2*PI*v.x[i])
-	fx+= exp( (1/v.n)*sum ) + 20 + exp(1)
+		sum+= cos(2.0*PI*v.x[i])
+	fx+= -exp( (1.0/v.n)*sum ) + 20 + exp(1)
 	return fx if Max else -fx;
 
 # Rosenbrock, optimo en 1's

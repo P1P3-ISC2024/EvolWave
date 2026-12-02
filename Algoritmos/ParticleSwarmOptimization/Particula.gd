@@ -61,18 +61,17 @@ func _init(genom,inf_indiv,inf_social) -> void:
 # Verifica si sus valore son mejores a la del global...
 func checkBest():
 	if g_pos == null:
-		g_pos = self.genotipo
+		g_pos = self.genotipo.copy()
 		g_fx = self.fenotipo
 		return;
 	if g_fx < self.l_fx:
-		print(g_fx,"<",l_fx)
-		g_pos = self.l_pos
+		g_pos = self.l_pos.copy()
 		g_fx = self.l_fx
 	return;
 	
 func checkLocal():
 	if self.l_fx < self.fenotipo:
-		self.l_pos = self.genotipo
+		self.l_pos = self.genotipo.copy()
 		self.l_fx = self.fenotipo
 	return;
 
