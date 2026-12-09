@@ -50,6 +50,9 @@ func extraPopulation(factor: int):
 	return
 
 func initPob():
+	if limites.size() >= 1 and limites.size() < dimenciones:
+		for d in range(limites.size(),dimenciones):
+			limites.append( limites[limites.size()-1] )
 	if limites.size() < dimenciones:
 		for d in range(dimenciones):
 			limites.append(Vector2(-1000000, 1000000))
