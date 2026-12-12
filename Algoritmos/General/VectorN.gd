@@ -131,3 +131,10 @@ func maxMagnitud(escala:float):
 		# Aplico la escala máxima...
 		self.escal( escala )
 	return self;
+
+
+static func random_en_limites(limites: Array[Vector2], tipo: Variant.Type = TYPE_FLOAT) -> VectorN:
+	var v: VectorN = VectorN.new(limites.size(), tipo)
+	for d in range(limites.size()):
+		v.x[d] = randf_range(limites[d].x, limites[d].y)
+	return v

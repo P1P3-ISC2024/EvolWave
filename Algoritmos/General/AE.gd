@@ -21,6 +21,7 @@ class_name AE
 @export var tam: int = 10		# Tamaño de la población.
 @export var gen: int = 50		# Numero de generaciones.
 var pob: Array 			# Población.
+var mejor:Individuo
 
 """
 ===============================================================

@@ -39,7 +39,7 @@ class_name ACO
 """
 var terreno:Array[Array]# Matriz de adyacencia.
 var feroms:Array[Array]	= []			# Matriz de feromonas.
-var mejor:ANT
+#var mejor:ANT
 
 
 

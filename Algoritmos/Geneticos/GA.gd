@@ -36,7 +36,7 @@ enum inits {normal,extra}
 ===============================================================
 """
 var mutacion: float = 0.01				# Probabilidad de Mutar.
-var mejor: GI			# Espacio para el mejor individuo.
+#var mejor: GI			# Espacio para el mejor individuo.
 var f:Callable			# Función BM a llamar
 
 
@@ -62,8 +62,18 @@ func setBench():
 		self.f = BM.Ack
 	elif self.function == BM.fx.Rosenbrock:
 		self.f = BM.Rosen
-	else:
+	elif self.function == BM.fx.Schwefel:
 		self.f = BM.Schw
+	elif self.function == BM.fx.StyblinskiTang:
+		self.f = BM.StyblinskiTang
+	elif self.function == BM.fx.ThreeHumpCamel:
+		self.f = BM.ThreeHumpCamel
+	elif self.function == BM.fx.DeJong5:
+		self.f = BM.DeJong5
+	elif self.function == BM.fx.Eggholder:
+		self.f = BM.Eggholder
+	else:
+		self.f = BM.Levy
 	GI.f = self.f
 	return;
 	

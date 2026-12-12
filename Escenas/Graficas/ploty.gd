@@ -58,6 +58,15 @@ func getMejorPromedio():
 	for alg in petri:
 		sum += alg.mejor.fenotipo
 	return sum/pruebas;
+
+func getMejor():
+	var mejor:Individuo = null
+	for alg in petri:
+		if mejor == null:
+			mejor = alg.mejor
+		elif mejor.fenotipo < alg.mejor.fenotipo:
+			mejor = alg.mejor
+	return mejor;
 	
 # Calcula un paso en cada simulación.
 func step():
@@ -73,6 +82,7 @@ func start():
 	
 	
 func inicia() -> void:
+	var mejor
 	# Creo una lista vacia de puntos...
 	self.points = PackedVector2Array()
 	# Inicio la caja petri...
@@ -91,12 +101,15 @@ func inicia() -> void:
 				add_point( Vector2(g(i),h(getMejorPromedio())) )
 				pass
 		print("Promedio del mejor: ",getMejorPromedio())
+		mejor = getMejor()
+		print("Mejor global: ",mejor.genotipo," -> ",mejor.fenotipo)
 		if stop_end:
 			get_tree().quit()				# Termina la simulación.
 		pass
 	return;
 	
 func _process(delta: float) -> void:
+	var mejor
 	# si el cálculo es por frames...
 	if by_frame and iteraciones <= sim.gen:
 		if iteraciones == 1:
@@ -111,6 +124,8 @@ func _process(delta: float) -> void:
 	if iteraciones > sim.gen and by_frame:
 		print(self.name)
 		print("Promedio del mejor: ",getMejorPromedio())
+		mejor = getMejor()
+		print("Mejor global: ",mejor.genotipo," -> ",mejor.fenotipo)
 		by_frame = false
 		if stop_end:
 			get_tree().quit()			# Termina la simulación.

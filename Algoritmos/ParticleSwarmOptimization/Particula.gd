@@ -42,7 +42,7 @@ var social:float 		# Influencia social.
 							Funciones.
 ===============================================================
 """
-func _init(genom,inf_indiv,inf_social) -> void:
+func _init(genom,inf_indiv=0.8,inf_social=0.2) -> void:
 	# Codifica el genotipo...
 	super(genom)
 	# Establece el mejor individual...

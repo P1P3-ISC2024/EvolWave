@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dtq1qlusxv8sy"]
+
+[ext_resource type="Script" uid="uid://c3f1cvcdijtgs" path="res://Escenas/HiperHeur/HyperRun.gd" id="1_t7uxt"]
+[ext_resource type="Script" uid="uid://fh6dhe0hqmv4" path="res://Algoritmos/Geneticos/GA.gd" id="2_qlqay"]
+[ext_resource type="Script" uid="uid://xdwnxlre3cwe" path="res://Algoritmos/ParticleSwarmOptimization/PSO.gd" id="3_wccuh"]
+
+[sub_resource type="Resource" id="Resource_bx2b0"]
+script = ExtResource("2_qlqay")
+maximizar = false
+dimenciones = 2
+function = 3
+metadata/_custom_type_script = "uid://fh6dhe0hqmv4"
+
+[sub_resource type="Resource" id="Resource_1kwlc"]
+script = ExtResource("3_wccuh")
+maximizar = false
+dimenciones = 2
+function = 3
+metadata/_custom_type_script = "uid://xdwnxlre3cwe"
+
+[node name="HyperTest" type="Node2D" unique_id=1195822032]
+script = ExtResource("1_t7uxt")
+sim1 = SubResource("Resource_bx2b0")
+sim2 = SubResource("Resource_1kwlc")
