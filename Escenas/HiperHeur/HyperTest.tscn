@@ -9,6 +9,7 @@ script = ExtResource("2_qlqay")
 maximizar = false
 dimenciones = 2
 function = 3
+tam = 50
 metadata/_custom_type_script = "uid://fh6dhe0hqmv4"
 
 [sub_resource type="Resource" id="Resource_1kwlc"]
@@ -16,9 +17,13 @@ script = ExtResource("3_wccuh")
 maximizar = false
 dimenciones = 2
 function = 3
+tam = 50
 metadata/_custom_type_script = "uid://xdwnxlre3cwe"
 
 [node name="HyperTest" type="Node2D" unique_id=1195822032]
 script = ExtResource("1_t7uxt")
+proporcion_fase1 = 0.5
+usar_desviacion = false
+factor_rango = 0.5
 sim1 = SubResource("Resource_bx2b0")
 sim2 = SubResource("Resource_1kwlc")

@@ -6,76 +6,160 @@
 [ext_resource type="Script" uid="uid://bid5di3uveii1" path="res://Escenas/Graficas/ploty.gd" id="3_e8mjn"]
 [ext_resource type="Script" uid="uid://cwcuqof8kxw6j" path="res://Algoritmos/Mariposas/MBO.gd" id="4_ljd2w"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_3pbwj"]
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_7ditd"]
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_bnrv3"]
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_ow4nv"]
+font_size = 48
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2w7oc"]
 shader = ExtResource("1_1bbce")
 shader_parameter/log10 = true
-shader_parameter/fondo = Color(0.080783345, 0.080783345, 0.0807833, 1)
-shader_parameter/grosor = 0.0130000006175
-shader_parameter/actual = 50.0
-shader_parameter/y_max = 1000.0
+shader_parameter/fondo = Color(0, 0, 0, 1)
+shader_parameter/color_div = Color(0, 0.3372549, 0, 1)
+shader_parameter/grosor = 0.014000000665
+shader_parameter/actual = 100.0
+shader_parameter/y_max = 100.0
+shader_parameter/y_min = 1.0
 
 [sub_resource type="Resource" id="Resource_3pbwj"]
 script = ExtResource("4_ljd2w")
 DE_LSMBEO = true
 inicializar = 1
 maximizar = false
-dimenciones = 30
-function = 2
+dimenciones = 2
 tam = 20
 metadata/_custom_type_script = "uid://cwcuqof8kxw6j"
 
 [node name="PlotLinea" type="Node2D" unique_id=555182270 node_paths=PackedStringArray("hoja", "lineas")]
-scale = Vector2(5, 5)
 script = ExtResource("1_3pbwj")
-hoja = NodePath("Icon")
-lineas = [NodePath("DE-LSMBO")]
+hoja = NodePath("Fondo/Grafica")
+lineas = [NodePath("Algoritmos/DE-LSMBO")]
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=1029321150]
+[node name="Textos" type="Node2D" parent="." unique_id=2104255428]
+
+[node name="Indicadores" type="Node2D" parent="Textos" unique_id=2091502869]
+scale = Vector2(0.2, 0.2)
+
+[node name="Título" type="Label" parent="Textos/Indicadores" unique_id=719675431]
+z_index = 2
+offset_left = 180.0
+offset_top = -115.00001
+offset_right = 477.0
+offset_bottom = -27.000008
+text = "Evolución"
+label_settings = SubResource("LabelSettings_3pbwj")
+horizontal_alignment = 1
+
+[node name="Ejex" type="Label" parent="Textos/Indicadores" unique_id=1636022709]
+offset_left = 115.0
+offset_top = 685.0
+offset_right = 538.0
+offset_bottom = 773.0
+text = "Generaciones"
+label_settings = SubResource("LabelSettings_7ditd")
+horizontal_alignment = 1
+
+[node name="Volteado" type="Node2D" parent="Textos/Indicadores" unique_id=165355193]
+position = Vector2(-124.99999, 320)
+rotation = -1.5707964
+
+[node name="Ejey" type="Label" parent="Textos/Indicadores/Volteado" unique_id=1491413830]
+offset_left = -40.000015
+offset_top = -10.000015
+offset_right = 80.999985
+offset_bottom = 57.0
+text = "Valor"
+label_settings = SubResource("LabelSettings_bnrv3")
+
+[node name="Algoritmos" type="Node2D" parent="Textos/Indicadores" unique_id=938545352]
+unique_name_in_owner = true
+position = Vector2(780, -105)
+
+[node name="Label" type="Label" parent="Textos/Indicadores/Algoritmos" unique_id=1678476236]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Algoritmos"
+label_settings = SubResource("LabelSettings_ow4nv")
+
+[node name="ValoresY" type="Node2D" parent="Textos" unique_id=1434066451]
+unique_name_in_owner = true
+position = Vector2(-1, -2)
+scale = Vector2(0.25, 0.25)
+
+[node name="ValoresX" type="Node2D" parent="Textos" unique_id=893643629]
+unique_name_in_owner = true
+position = Vector2(1.5, 129)
+scale = Vector2(0.2, 0.2)
+
+[node name="Fondo" type="Node2D" parent="." unique_id=1289970484]
+
+[node name="Grafica" type="Sprite2D" parent="Fondo" unique_id=1029321150]
+z_index = -1
 material = SubResource("ShaderMaterial_2w7oc")
 position = Vector2(64, 64)
 texture = ExtResource("2_e8mjn")
 
-[node name="GPC" type="Line2D" parent="." unique_id=1035935413]
+[node name="Tras" type="Sprite2D" parent="Fondo" unique_id=505500567]
+self_modulate = Color(0, 0, 0, 1)
+z_index = -2
+position = Vector2(99, 63.000004)
+scale = Vector2(2, 1.4)
+texture = ExtResource("2_e8mjn")
+
+[node name="Algoritmos" type="Node2D" parent="." unique_id=1148710375]
+
+[node name="GPC" type="Line2D" parent="Algoritmos" unique_id=1035935413]
 visible = false
 width = 0.5
 default_color = Color(0, 0, 1, 1)
 
-[node name="DE-LSMBO" type="Line2D" parent="." unique_id=2146181955]
+[node name="DE-LSMBO" type="Line2D" parent="Algoritmos" unique_id=2146181955]
 width = 0.5
 default_color = Color(1, 0, 0, 1)
 script = ExtResource("3_e8mjn")
-logartimico = null
-pruebas = 10
 by_frame = true
 check = 1
 stop_end = false
 sim = SubResource("Resource_3pbwj")
 
-[node name="DE" type="Line2D" parent="." unique_id=1280303978]
+[node name="DE" type="Line2D" parent="Algoritmos" unique_id=1280303978]
 visible = false
 width = 0.5
 default_color = Color(0.6554715, 9.37587e-05, 0.5619642, 1)
 
-[node name="SGA" type="Line2D" parent="." unique_id=1593347340]
+[node name="SGA" type="Line2D" parent="Algoritmos" unique_id=1593347340]
 visible = false
 width = 0.5
 default_color = Color(0, 0.9767391, 0.93258226, 1)
 
-[node name="PSO" type="Line2D" parent="." unique_id=681096968]
+[node name="PSO" type="Line2D" parent="Algoritmos" unique_id=681096968]
 visible = false
 scale = Vector2(0.99999994, 0.99999994)
 width = 0.5
 default_color = Color(0.91764706, 0.85882354, 0, 1)
 
-[node name="COA" type="Line2D" parent="." unique_id=1967849477]
+[node name="COA" type="Line2D" parent="Algoritmos" unique_id=1967849477]
 visible = false
 scale = Vector2(0.99999994, 0.99999994)
 width = 0.5
 default_color = Color(0, 1, 0, 1)
 
-[node name="E1" type="Node2D" parent="." unique_id=1653453282]
+[node name="Referencias" type="Node2D" parent="." unique_id=1891733872]
+
+[node name="E1" type="Node2D" parent="Referencias" unique_id=1653453282]
 unique_name_in_owner = true
 
-[node name="E2" type="Node2D" parent="." unique_id=1522437088]
+[node name="E2" type="Node2D" parent="Referencias" unique_id=1522437088]
 unique_name_in_owner = true
-position = Vector2(128, 127)
+position = Vector2(128, 128)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=326608722]
+position = Vector2(65.5, 63.75)
+zoom = Vector2(3, 3)

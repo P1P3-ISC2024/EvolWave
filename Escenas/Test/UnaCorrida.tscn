@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cgpoyqm8inev6"]
+
+[ext_resource type="PackedScene" uid="uid://d06gdui4g3dgv" path="res://Escenas/Graficas/PlotLinea.tscn" id="1_mjhwb"]
+
+[node name="UnaCorrida" type="Node2D" unique_id=1662975194]
+
+[node name="PlotLinea" parent="." unique_id=555182270 instance=ExtResource("1_mjhwb")]
+position = Vector2(208, 75)
+scale = Vector2(3.8, 3.8)
+
+[node name="Camera2D" parent="PlotLinea" index="4" unique_id=326608722]
+enabled = false
+
+[editable path="PlotLinea"]

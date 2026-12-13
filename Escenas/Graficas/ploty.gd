@@ -47,9 +47,15 @@ func g(x):
 func h(y):
 	var dif = y - _min
 	var ma = _max
+	"""
 	if logartimico:
 		dif = log(abs(y-_min))/log(10) if abs(y-_min) > 1 else 0;
 		ma = log(abs(ma))/log(10)
+	return %E2.position.y - (dif)/ma * (%E2.position.y - %E1.position.y)"""
+	if logartimico:
+		dif = log(abs(y))/log(10) if abs(y) >= _min else log(_min)/log(10);
+		dif += abs(log(_min))/log(10)
+		ma = log(abs(ma))/log(10) + abs(log(_min))/log(10)
 	return %E2.position.y - (dif)/ma * (%E2.position.y - %E1.position.y)
 
 # Retorna el promedio del mejor.

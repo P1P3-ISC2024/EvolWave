@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bvtw7jhwmd56u"]
 
 [ext_resource type="PackedScene" uid="uid://d06gdui4g3dgv" path="res://Escenas/Graficas/PlotLinea.tscn" id="1_hh5ni"]
+[ext_resource type="Script" uid="uid://bid5di3uveii1" path="res://Escenas/Graficas/ploty.gd" id="2_6qehu"]
 [ext_resource type="Script" uid="uid://c6r547w358skl" path="res://Algoritmos/GizaPyramidsConstruction/GPC.gd" id="2_48f6o"]
 [ext_resource type="Script" uid="uid://cwcuqof8kxw6j" path="res://Algoritmos/Mariposas/MBO.gd" id="3_pfyme"]
 [ext_resource type="Script" uid="uid://diqi5lgwst0kt" path="res://Algoritmos/EvolucionDiferencial/ED.gd" id="4_rfd7a"]
@@ -8,7 +9,7 @@
 [ext_resource type="Script" uid="uid://xdwnxlre3cwe" path="res://Algoritmos/ParticleSwarmOptimization/PSO.gd" id="6_p7mqg"]
 [ext_resource type="Script" uid="uid://b2t1qg8v4u48" path="res://Algoritmos/CognitiveBehaviorOptimizationAlgorithm/COA.gd" id="7_v7c51"]
 
-[sub_resource type="Resource" id="Resource_q6xk4"]
+[sub_resource type="Resource" id="Resource_jn6qk"]
 script = ExtResource("2_48f6o")
 inicializar = 1
 maximizar = false
@@ -29,7 +30,7 @@ limites = Array[Vector2]([Vector2(-32, 32)])
 tam = 20
 metadata/_custom_type_script = "uid://cwcuqof8kxw6j"
 
-[sub_resource type="Resource" id="Resource_lql3s"]
+[sub_resource type="Resource" id="Resource_fjgk2"]
 script = ExtResource("4_rfd7a")
 inicializar = 1
 maximizar = false
@@ -39,7 +40,7 @@ limites = Array[Vector2]([Vector2(-32, 32)])
 tam = 20
 metadata/_custom_type_script = "uid://diqi5lgwst0kt"
 
-[sub_resource type="Resource" id="Resource_qus7e"]
+[sub_resource type="Resource" id="Resource_dkwty"]
 script = ExtResource("5_ny7mq")
 inicializar = 1
 maximizar = false
@@ -49,7 +50,7 @@ limites = Array[Vector2]([Vector2(-32, 32)])
 tam = 20
 metadata/_custom_type_script = "uid://fh6dhe0hqmv4"
 
-[sub_resource type="Resource" id="Resource_ob83m"]
+[sub_resource type="Resource" id="Resource_48f6o"]
 script = ExtResource("6_p7mqg")
 inicializar = 1
 maximizar = false
@@ -59,9 +60,9 @@ limites = Array[Vector2]([Vector2(-32, 32)])
 tam = 20
 metadata/_custom_type_script = "uid://xdwnxlre3cwe"
 
-[sub_resource type="Resource" id="Resource_pb2ub"]
+[sub_resource type="Resource" id="Resource_pfyme"]
 script = ExtResource("7_v7c51")
-max_FEs = 400000
+inicializar = 1
 maximizar = false
 dimenciones = 30
 function = 2
@@ -71,25 +72,67 @@ metadata/_custom_type_script = "uid://b2t1qg8v4u48"
 
 [node name="TestCoa" type="Node2D" unique_id=567359504]
 
-[node name="PlotLinea" parent="." unique_id=555182270 instance=ExtResource("1_hh5ni")]
-position = Vector2(259.00003, 5.0000005)
+[node name="PlotLinea" parent="." unique_id=555182270 node_paths=PackedStringArray("lineas") instance=ExtResource("1_hh5ni")]
+position = Vector2(113, 85)
+scale = Vector2(3.8, 3.8)
+lineas = [NodePath("Algoritmos/DE-LSMBO"), NodePath("Algoritmos/GPC"), NodePath("Algoritmos/DE"), NodePath("Algoritmos/SGA"), NodePath("Algoritmos/PSO"), NodePath("Algoritmos/COA")]
 
-[node name="GPC" parent="PlotLinea" index="1" unique_id=1035935413]
-sim = SubResource("Resource_q6xk4")
+[node name="GPC" parent="PlotLinea/Algoritmos" parent_id_path=PackedInt32Array(555182270, 1148710375) index="0" unique_id=1035935413]
+visible = true
+width = 0.7
+script = ExtResource("2_6qehu")
+pruebas = 50
+by_frame = true
+check = 1
+stop_end = false
+sim = SubResource("Resource_jn6qk")
 
-[node name="DE-LSMBO" parent="PlotLinea" index="2" unique_id=2146181955]
+[node name="DE-LSMBO" parent="PlotLinea/Algoritmos" parent_id_path=PackedInt32Array(555182270, 1148710375) index="1" unique_id=2146181955]
+width = 1.0
+pruebas = 50
 sim = SubResource("Resource_vhu1g")
 
-[node name="DE" parent="PlotLinea" index="3" unique_id=1280303978]
-sim = SubResource("Resource_lql3s")
+[node name="DE" parent="PlotLinea/Algoritmos" parent_id_path=PackedInt32Array(555182270, 1148710375) index="2" unique_id=1280303978]
+visible = true
+width = 1.0
+default_color = Color(0.81960785, 0, 0.56078434, 1)
+script = ExtResource("2_6qehu")
+pruebas = 50
+by_frame = true
+check = 1
+stop_end = false
+sim = SubResource("Resource_fjgk2")
 
-[node name="SGA" parent="PlotLinea" index="4" unique_id=1593347340]
-sim = SubResource("Resource_qus7e")
+[node name="SGA" parent="PlotLinea/Algoritmos" parent_id_path=PackedInt32Array(555182270, 1148710375) index="3" unique_id=1593347340]
+visible = true
+width = 0.7
+script = ExtResource("2_6qehu")
+pruebas = 50
+by_frame = true
+check = 1
+stop_end = false
+sim = SubResource("Resource_dkwty")
 
-[node name="PSO" parent="PlotLinea" index="5" unique_id=681096968]
-sim = SubResource("Resource_ob83m")
+[node name="PSO" parent="PlotLinea/Algoritmos" parent_id_path=PackedInt32Array(555182270, 1148710375) index="4" unique_id=681096968]
+visible = true
+script = ExtResource("2_6qehu")
+pruebas = 50
+by_frame = true
+check = 1
+stop_end = false
+sim = SubResource("Resource_48f6o")
 
-[node name="COA" parent="PlotLinea" index="6" unique_id=1967849477]
-sim = SubResource("Resource_pb2ub")
+[node name="COA" parent="PlotLinea/Algoritmos" parent_id_path=PackedInt32Array(555182270, 1148710375) index="5" unique_id=1967849477]
+visible = true
+width = 0.7
+script = ExtResource("2_6qehu")
+pruebas = 50
+by_frame = true
+check = 1
+stop_end = false
+sim = SubResource("Resource_pfyme")
+
+[node name="Camera2D" parent="PlotLinea" index="4" unique_id=326608722]
+enabled = false
 
 [editable path="PlotLinea"]
