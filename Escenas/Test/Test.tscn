@@ -6,6 +6,7 @@
 
 [sub_resource type="Resource" id="Resource_qlqay"]
 script = ExtResource("2_g0g5x")
+maximizar = false
 metadata/_custom_type_script = "uid://fh6dhe0hqmv4"
 
 [node name="Test" type="Node2D" unique_id=882542680]
